@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealDuel — Black Friday Price Clash 2026</title>
+<meta name="description" content="Black Friday 2026 deals compared across Amazon, Best Buy, Walmart and Target. Same product, every store's price, best store highlighted. Checked 27 Nov 2026.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">⚡</span>
+    <div>
+      <h1>DealDuel</h1>
+      <p class="tagline">Black Friday 2026 · same product, every store's price</p>
+    </div>
+  </div>
+  <div class="live-pill"><span class="dot"></span> Live prices checked <strong>27 Nov 2026, 20:45 WITA</strong></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>One product. Every store. The cheapest wins.</h2>
+    <p>We checked <strong id="stat-deals">–</strong> real Black Friday deals at
+    <strong id="stat-stores">–</strong> stores and lined them up side by side, so you can see
+    in one glance which store is cheapest — and how much the priciest store overcharges.
+    Prices were read from each store's own listing or a dated report naming that store.</p>
+    <div class="stats">
+      <div class="stat"><span id="stat-deals-2">–</span><label>deals checked</label></div>
+      <div class="stat"><span id="stat-products">–</span><label>products</label></div>
+      <div class="stat"><span id="stat-multi">–</span><label>products at 2+ stores</label></div>
+      <div class="stat"><span id="stat-best">–</span><label>biggest saving</label></div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search a product — try “airpods”, “oled”, “dyson”…" autocomplete="off">
+    <select id="filter-category" aria-label="Filter by category"></select>
+    <select id="filter-store" aria-label="Filter by store"></select>
+    <select id="filter-discount" aria-label="Filter by discount">
+      <option value="0">Any discount</option>
+      <option value="25">25% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="sort" aria-label="Sort deals">
+      <option value="discount">Sort: biggest % off</option>
+      <option value="saving">Sort: biggest $ saving</option>
+      <option value="price-low">Sort: lowest price</option>
+      <option value="price-high">Sort: highest price</option>
+    </select>
+  </section>
+
+  <p id="result-line" class="result-line" aria-live="polite"></p>
+
+  <section id="grid" class="grid" aria-label="Deal comparison cards"></section>
+
+  <section class="method">
+    <h2>How we check a deal</h2>
+    <ol>
+      <li><strong>Read the price at the store</strong> — every price below names the store it was read at and the dated report behind it.</li>
+      <li><strong>Do the maths</strong> — the % off is computed from the sale price and the store's own usual price, so it always adds up.</li>
+      <li><strong>Call it honestly</strong> — <span class="badge newlow">NEW LOW</span> means the lowest price ever tracked for that product.
+      <span class="badge strong">STRONG</span> is a genuinely good cut.
+      <span class="badge routine">ROUTINE</span> is a sale that is only okay, or a price that has sat there for weeks.</li>
+      <li><strong>Compare across stores</strong> — tap any product to see every store side by side, best store first, with the saving against the priciest store.</li>
+    </ol>
+    <p class="fineprint">Prices change fast on Black Friday — always confirm the price at checkout before you pay.
+    Store links open the store's search for that exact product. All prices in US dollars, before tax.
+    DealDuel is an independent price comparison; it is not affiliated with Amazon, Best Buy, Walmart or Target.</p>
+  </section>
+</main>
+
+<div id="compare-overlay" class="overlay" hidden>
+  <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+    <button id="compare-close" class="close" aria-label="Close comparison">✕</button>
+    <h2 id="compare-title"></h2>
+    <p id="compare-sub" class="compare-sub"></p>
+    <div id="compare-rows"></div>
+    <p id="compare-note" class="compare-note"></p>
+  </div>
+</div>
+
+<footer>
+  <p>DealDuel · Black Friday 2026 · Prices checked 27 Nov 2026, 20:45 WITA (12:45 UTC) · Cyber Monday ends 30 Nov 2026</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
